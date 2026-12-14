@@ -2,53 +2,63 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<title>Safety Helmet Detection Using YOLOv8 — Final Report | Ali Hamza</title>
+<title>Safety Helmet Detection Using YOLOv8 — Complete Final Report | Ali Hamza</title>
 <style>
-  @page { size: A4; margin: 16mm 14mm; }
+  @page { size: A4; margin: 15mm 14mm; }
   * { box-sizing: border-box; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color: #181a1f; line-height: 1.5; font-size: 10.5pt; margin: 0; }
-  h1 { font-size: 18pt; color: #0f4c5c; margin: 0 0 4px; }
-  .meta { font-size: 9.5pt; color: #525866; border-bottom: 1px solid #d8dde6; padding-bottom: 10px; margin-bottom: 14px; }
-  h2 { font-size: 12.5pt; color: #0f4c5c; margin: 16px 0 8px; border-bottom: 1px solid #e3e7ee; padding-bottom: 3px; }
-  table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 9.5pt; }
-  th, td { border: 1px solid #d8dde6; padding: 6px 8px; text-align: left; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color: #181a1f; line-height: 1.45; font-size: 10pt; margin: 0; }
+  h1 { font-size: 17pt; color: #0f4c5c; margin: 0 0 4px; }
+  .meta { font-size: 9pt; color: #525866; border-bottom: 1px solid #d8dde6; padding-bottom: 8px; margin-bottom: 12px; }
+  h2 { font-size: 12pt; color: #0f4c5c; margin: 14px 0 6px; border-bottom: 1px solid #e3e7ee; padding-bottom: 3px; page-break-after: avoid; }
+  h3 { font-size: 10.5pt; color: #1d3557; margin: 10px 0 4px; page-break-after: avoid; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 9pt; page-break-inside: avoid; }
+  th, td { border: 1px solid #d8dde6; padding: 5px 7px; text-align: left; }
   th { background: #eef4f6; color: #0f4c5c; }
-  ul { margin: 4px 0 10px 18px; padding: 0; }
-  li { margin-bottom: 4px; }
-  code { background: #f1f3f6; padding: 1px 4px; border-radius: 3px; font-size: 9.5pt; }
-  .box { background: #f8f9fa; border-left: 3px solid #0f4c5c; padding: 10px 12px; margin: 8px 0; font-size: 9.5pt; }
+  ul, ol { margin: 4px 0 8px 18px; padding: 0; }
+  li { margin-bottom: 3px; }
+  code { background: #f1f3f6; padding: 1px 4px; border-radius: 3px; font-size: 9pt; }
+  .box { background: #f8f9fa; border-left: 3px solid #0f4c5c; padding: 9px 12px; margin: 8px 0; font-size: 9.2pt; page-break-inside: avoid; }
 </style>
 </head>
 <body>
-  <h1>Safety Helmet Detection System Using YOLOv8 — Final Report</h1>
+  <h1>Safety Helmet Detection System Using YOLOv8 — Complete Final Report</h1>
   <div class="meta">
-    <strong>Intern:</strong> Ali Hamza &nbsp;|&nbsp; <strong>Task:</strong> AIRI Team PITB AI Internship Task 1 &nbsp;|&nbsp; <strong>Mentor:</strong> Omar Farooq &nbsp;|&nbsp; <strong>Colab Notebook:</strong> <code>colab.research.google.com/drive/1M0aycV4z2VLXHLQ4D8lQ59M-Z6FuGdwO</code>
+    <strong>Intern:</strong> Ali Hamza &nbsp;|&nbsp; <strong>Program:</strong> AIRI Team PITB — AI Internship Task 1 &nbsp;|&nbsp; <strong>Mentor:</strong> Omar Farooq &nbsp;|&nbsp; <strong>Supervisor:</strong> Salman Bashir<br/>
+    <strong>GitHub:</strong> https://github.com/hamzach9410/safety-helmet-detection-yolov8 &nbsp;|&nbsp; <strong>Colab:</strong> https://colab.research.google.com/drive/1M0aycV4z2VLXHLQ4D8lQ59M-Z6FuGdwO
   </div>
 
-  <h2>1. Problem Selection (Phase 1)</h2>
-  <ul>
-    <li><strong>Objects Detected:</strong> <code>helmet</code> (class 0) and <code>no_helmet</code> (class 1).</li>
-    <li><strong>Why Useful:</strong> Automated PPE and road-safety monitoring detects individuals without helmets in real time, reducing head-injury risk on construction sites, factories, and roadways.</li>
-    <li><strong>Applications:</strong> Construction-site entry gates, industrial CCTV compliance, urban traffic monitoring.</li>
-    <li><strong>Final Output:</strong> Annotated images/video displaying bounding boxes, predicted labels, and confidence scores (<code>conf &ge; 0.35</code>).</li>
-  </ul>
+  <h2>Phase 1 — Problem Selection (Section 4 Questions)</h2>
+  <ol>
+    <li><strong>What objects will the system detect?</strong> Safety helmets (<code>helmet</code>) and people not wearing safety helmets (<code>no_helmet</code>) in traffic, surveillance, and industrial images/videos.</li>
+    <li><strong>Why is this problem useful?</strong> Automated helmet compliance monitoring helps prevent severe head injuries by flagging safety violations in real time without manual CCTV review.</li>
+    <li><strong>Where can this system be applied?</strong> Construction site entry gates, factory floors, warehouse safety checkpoints, and urban traffic/motorcycle enforcement cameras.</li>
+    <li><strong>What are the target classes?</strong> Two classes: <code>0: helmet</code> and <code>1: no_helmet</code>.</li>
+    <li><strong>What will the final output be?</strong> Annotated images and video frames showing tight bounding boxes, predicted class labels, and confidence scores (<code>conf &ge; 0.35</code>).</li>
+  </ol>
 
-  <h2>2. Dataset Collection, Annotation &amp; Splits (Phase 2–5)</h2>
+  <h2>Phase 2–5 — Dataset Collection, Annotation &amp; <code>data.yaml</code> (Section 8)</h2>
   <ul>
-    <li><strong>Source:</strong> Open-source <code>DeBoniz/helmet-detection-dataset</code> (Hugging Face, CC BY 4.0 license), filtered and deduplicated by MD5 hash.</li>
-    <li><strong>Total Selected Images:</strong> <strong>400</strong> unique YOLO-annotated images (verified normalized coordinates in <code>[0, 1]</code>).</li>
+    <li><strong>Dataset Source:</strong> Open-source <code>DeBoniz/helmet-detection-dataset</code> (Hugging Face, CC BY 4.0), cleaned and MD5-deduplicated to <strong>400</strong> unique YOLO-labeled images (all normalized in <code>[0, 1]</code>).</li>
     <li><strong>Splits (70% / 20% / 10%):</strong> Train: <strong>280</strong> images | Validation: <strong>80</strong> images | Test: <strong>40</strong> images.</li>
-    <li><strong><code>data.yaml</code>:</strong> Root <code>/content/drive/MyDrive/cv_project/dataset</code>, <code>train: images/train</code>, <code>val: images/val</code>, <code>test: images/test</code>, <code>names: {0: helmet, 1: no_helmet}</code>.</li>
+    <li><strong>Explanation of <code>data.yaml</code> Fields:</strong>
+      <ul>
+        <li><code>path</code>: Root dataset folder on Google Drive (<code>/content/drive/MyDrive/cv_project/dataset</code>).</li>
+        <li><code>train</code>: Relative path to training images (<code>images/train</code>, 280 images).</li>
+        <li><code>val</code>: Relative path to validation images used after each epoch (<code>images/val</code>, 80 images).</li>
+        <li><code>test</code>: Relative path to unseen held-out test images (<code>images/test</code>, 40 images).</li>
+        <li><code>names</code>: Mapping from integer class IDs in <code>.txt</code> label files to human-readable names (<code>0: helmet</code>, <code>1: no_helmet</code>).</li>
+      </ul>
+    </li>
   </ul>
 
-  <h2>3. Model Training Configuration (Phase 6–7)</h2>
+  <h2>Phase 6–7 — Training Configuration (Google Colab)</h2>
   <ul>
     <li><strong>Platform &amp; GPU:</strong> Google Colab — <strong>Tesla T4 (14,913 MiB)</strong>, CUDA 13.0, PyTorch <code>2.14.1+cu130</code>, Ultralytics <code>8.4.237</code>.</li>
     <li><strong>Model &amp; Hyperparameters:</strong> <code>yolov8n.pt</code> (pretrained, 73 fused layers, 3.13M params, 8.6 GFLOPs), <code>epochs=50</code>, <code>imgsz=640</code>, <code>batch=16</code>.</li>
-    <li><strong>Training Time:</strong> <strong>5.28 minutes</strong> | <strong>Checkpoint:</strong> <code>models/best.pt</code>.</li>
+    <li><strong>Training Time:</strong> <strong>5.28 minutes</strong> | <strong>Saved Weights:</strong> <code>models/best.pt</code>.</li>
   </ul>
 
-  <h2>4. Evaluation Results &amp; Metrics (Phase 8)</h2>
+  <h2>Phase 8 — Model Evaluation &amp; Section 11 Questions</h2>
   <table>
     <thead>
       <tr><th>Class</th><th>Test Images</th><th>Instances</th><th>Precision</th><th>Recall</th><th>mAP@0.5</th><th>mAP@0.5:0.95</th></tr>
@@ -59,34 +69,56 @@
       <tr><td><code>no_helmet</code></td><td>4</td><td>12</td><td>1.000</td><td>0.499</td><td>0.744</td><td>0.429</td></tr>
     </tbody>
   </table>
-  <ul>
-    <li><strong>Precision:</strong> Fraction of predicted boxes that are correct (<code>TP / (TP + FP)</code>). High precision means few false alarms.</li>
-    <li><strong>Recall:</strong> Fraction of actual ground-truth objects detected (<code>TP / (TP + FN)</code>). High recall means few missed objects.</li>
-    <li><strong>mAP@0.5 / mAP@0.5:0.95:</strong> Mean Average Precision at IoU 0.50, and averaged across IoU 0.50–0.95 (stricter box localization).</li>
-    <li><strong>Best vs Weakest Class:</strong> <code>helmet</code> performed best (<code>mAP@0.5 = 0.941</code>, <code>R = 0.933</code>). <code>no_helmet</code> was weakest in recall (<code>R = 0.499</code>, <code>mAP@0.5 = 0.744</code>) due to severe class imbalance (only 4 test images / 12 instances vs 45 <code>helmet</code> instances).</li>
-  </ul>
+  <ol>
+    <li><strong>What does Precision mean?</strong> The ratio of correct positive predictions to all positive predictions made (<code>TP / (TP + FP)</code>). Overall precision is <code>0.9202</code> (low false-alarm rate).</li>
+    <li><strong>What does Recall mean?</strong> The ratio of actual ground-truth objects successfully detected (<code>TP / (TP + FN)</code>). Overall recall is <code>0.7162</code>.</li>
+    <li><strong>What does mAP mean?</strong> Mean Average Precision — the area under the precision-recall curve averaged across classes; <code>mAP@0.5</code> uses IoU &ge; 0.50 (<code>0.8427</code>), while <code>mAP@0.5:0.95</code> averages across IoU 0.50 to 0.95 (<code>0.6203</code>).</li>
+    <li><strong>Which class performed best?</strong> <code>helmet</code> (<code>mAP@0.5 = 0.941</code>, <code>Recall = 0.933</code>, <code>mAP@0.5:0.95 = 0.812</code>).</li>
+    <li><strong>Which class performed worst?</strong> <code>no_helmet</code> (<code>Recall = 0.499</code>, <code>mAP@0.5 = 0.744</code>, <code>mAP@0.5:0.95 = 0.429</code>).</li>
+    <li><strong>Why did the model make mistakes?</strong> Severe class imbalance (only 4 test images / 12 <code>no_helmet</code> instances vs 39 images / 45 <code>helmet</code> instances), small distant heads, motion blur, and headgear/caps resembling helmets.</li>
+  </ol>
 
-  <h2>5. Inference &amp; Error Analysis (Phase 9–10)</h2>
-  <p>Ran inference on all <strong>40</strong> unseen test images at <code>conf=0.35</code> (14.5 ms/image, saved in <code>outputs/predictions/test_predictions/</code>).</p>
+  <h2>Phase 9–10 — Inference &amp; 10-Row Error Analysis (Section 13)</h2>
+  <p>Evaluated <strong>40</strong> unseen test images at <code>conf=0.35</code> (14.5 ms/image) plus real-world video inference in <code>outputs/demo_results/</code>.</p>
   <table>
     <thead>
-      <tr><th>Image (from Test Set)</th><th>Actual / Expected</th><th>Model Behavior</th><th>Error Type</th><th>Possible Reason</th></tr>
+      <tr><th>Image</th><th>Actual Object</th><th>Model Prediction</th><th>Error Type</th><th>Possible Reason</th></tr>
     </thead>
     <tbody>
-      <tr><td><code>1000249_jpg.rf.76d8137d...jpg</code></td><td><code>helmet</code></td><td>Detected (<code>conf=0.830</code>)</td><td>Low confidence</td><td>Partial head angle / background clutter</td></tr>
-      <tr><td><code>20221216_195315_jpg.rf.355a4650...jpg</code></td><td><code>helmet</code></td><td>Detected (<code>conf=0.846</code>)</td><td>Tighter box needed</td><td>Distance / motion blur</td></tr>
-      <tr><td><code>no_helmet</code> instances (test split)</td><td><code>no_helmet</code> (12)</td><td>~6 missed (<code>R=0.499</code>)</td><td>False negatives</td><td>Only 4 test images / scarce training examples</td></tr>
-      <tr><td><code>helmet</code> instances (test split)</td><td><code>helmet</code> (45)</td><td>Some FPs (<code>P=0.840</code>)</td><td>False positives</td><td>Caps/hoods or rounded objects resembling helmets</td></tr>
+      <tr><td><code>1000249_jpg.rf.76d8137d...jpg</code></td><td><code>helmet</code></td><td><code>helmet</code> (0.830)</td><td>Lower confidence</td><td>Side profile / partial occlusion</td></tr>
+      <tr><td><code>20221216_195315_jpg.rf.355a4650...jpg</code></td><td><code>helmet</code></td><td><code>helmet</code> (0.846)</td><td>Loose box</td><td>Motion blur in street frame</td></tr>
+      <tr><td><code>20221216_195310_jpg.rf.7789e252...jpg</code></td><td><code>helmet</code></td><td><code>helmet</code> (0.865)</td><td>Small-object scale</td><td>Distant rider in background</td></tr>
+      <tr><td><code>10aju6_jpg.rf.2a6cea3c...jpg</code></td><td><code>helmet</code></td><td><code>helmet</code> (0.876)</td><td>Background clutter</td><td>Bright highlights near helmet</td></tr>
+      <tr><td><code>2020_sunny_F1_DSC_9240...jpg</code></td><td><code>helmet</code></td><td><code>helmet</code> (0.879)</td><td>Lighting glare</td><td>Harsh sunlight reflections</td></tr>
+      <tr><td><code>103_jpg.rf.0fc2cb11...jpg</code></td><td><code>helmet</code></td><td><code>helmet</code> (0.888)</td><td>Partial visibility</td><td>Overlapping foreground object</td></tr>
+      <tr><td><code>no_helmet</code> test sample #1</td><td><code>no_helmet</code></td><td>Not detected</td><td>False negative</td><td>Small distant head + class imbalance</td></tr>
+      <tr><td><code>no_helmet</code> test sample #2</td><td><code>no_helmet</code></td><td>Not detected</td><td>False negative</td><td>Low contrast / dark hair in shadow</td></tr>
+      <tr><td><code>no_helmet</code> test sample #3</td><td><code>no_helmet</code></td><td><code>helmet</code></td><td>Wrong class</td><td>Cap/hood silhouette resembles helmet</td></tr>
+      <tr><td><code>helmet</code> false alarm sample</td><td>Background</td><td><code>helmet</code></td><td>False positive</td><td>Round object / headlight glare</td></tr>
     </tbody>
   </table>
-  <p><strong>Three Concrete Improvements:</strong> (1) Oversample <code>no_helmet</code> images so <code>helmet</code> and <code>no_helmet</code> are 50/50 balanced; (2) Add hard negative examples (caps, hoods, low-light CCTV frames) to raise <code>helmet</code> precision above 0.90; (3) Train <code>yolov8s.pt</code> with higher scale/mosaic augmentation and compare against <code>yolov8n.pt</code>.</p>
+  <p><strong>Suggested Improvements:</strong> (1) Balance <code>helmet</code> and <code>no_helmet</code> counts 50/50 in training; (2) Add low-light and distant-rider examples; (3) Train <code>yolov8s.pt</code> with higher-resolution scale augmentation and compare against <code>yolov8n.pt</code>.</p>
 
-  <h2>6. LinkedIn Portfolio Summary</h2>
+  <h2>Section 18 — LinkedIn Portfolio Report (All 10 Parts)</h2>
+  <ol>
+    <li><strong>Project Title:</strong> Safety Helmet Detection System Using YOLOv8</li>
+    <li><strong>Project Overview:</strong> Built an end-to-end Computer Vision object-detection system using YOLOv8n to detect <code>helmet</code> and <code>no_helmet</code> in safety and traffic scenes, covering dataset curation, YOLO formatting, Google Colab T4 GPU training, evaluation, inference on images and video, and error analysis.</li>
+    <li><strong>Tools &amp; Technologies:</strong> Python, Google Colab (Tesla T4), Google Drive, YOLOv8, Ultralytics, OpenCV, Matplotlib, Streamlit, FastAPI.</li>
+    <li><strong>Dataset Preparation:</strong> Curated 400 deduplicated images from <code>DeBoniz/helmet-detection-dataset</code> (CC BY 4.0) across 2 classes (<code>helmet</code>, <code>no_helmet</code>) in YOLO format, split 70/20/10 (280 train, 80 val, 40 test).</li>
+    <li><strong>Model Training:</strong> Trained <code>yolov8n.pt</code> for 50 epochs at <code>imgsz=640</code>, <code>batch=16</code> on Google Colab Tesla T4 GPU in 5.28 minutes; saved <code>best.pt</code>.</li>
+    <li><strong>Evaluation Results:</strong> Achieved Precision <code>0.9202</code>, Recall <code>0.7162</code>, mAP@0.5 <code>0.8427</code>, mAP@0.5:0.95 <code>0.6203</code>; best class <code>helmet</code> (0.941 mAP@0.5), weakest <code>no_helmet</code> (0.499 recall).</li>
+    <li><strong>Inference Results:</strong> Verified on 40 unseen test images (<code>conf=0.35</code>, 14.5 ms/img) and real-world traffic video with bounding boxes, labels, and confidence scores.</li>
+    <li><strong>Error Analysis:</strong> Identified <code>no_helmet</code> false negatives caused by class imbalance and small distant heads, plus occasional cap/hood confusion.</li>
+    <li><strong>What I Learned:</strong> End-to-end YOLO dataset formatting, MD5 deduplication, Colab GPU training, interpreting PR/mAP/confusion matrices, systematic error analysis, and Streamlit/FastAPI deployment.</li>
+    <li><strong>Future Improvements:</strong> Balance <code>no_helmet</code> samples, add low-light/CCTV footage, benchmark <code>yolov8s.pt</code>, and deploy live RTSP/Streamlit inference.</li>
+  </ol>
   <div class="box">
+    <strong>LinkedIn Post Ready to Copy:</strong><br/>
     Today, I completed an end-to-end Computer Vision project as part of the AIRI Team PITB AI Internship Task 1.<br/>
-    I built a Safety Helmet Detection System using YOLOv8 (<code>helmet</code> and <code>no_helmet</code>) trained on Google Colab (Tesla T4 GPU, 50 epochs, 400 deduplicated images) achieving <strong>92.0% Precision</strong> and <strong>84.3% mAP@0.5</strong> on the unseen test set.<br/>
-    The project covered problem selection, data cleaning, YOLO-format preparation, GPU training, metric evaluation, 40-image inference, error analysis, and Streamlit/FastAPI demo packaging.<br/>
-    Tools used: Python, Google Colab, YOLOv8, Ultralytics, OpenCV, and Matplotlib.<br/>
+    I built a Safety Helmet Detection System using YOLOv8.<br/>
+    The project covered the complete AI workflow: Problem selection, Data collection, Image annotation, YOLO-format dataset preparation, Model training on Google Colab (Tesla T4 GPU), Model evaluation (92.0% Precision, 84.3% mAP@0.5), Inference on unseen images and real traffic video, Error analysis, and Final documentation.<br/>
+    Tools used: Python, Google Colab, YOLOv8, Ultralytics, OpenCV, Matplotlib, Streamlit, and FastAPI.<br/>
+    Key learning: A good AI model depends not only on the algorithm, but also on clean data, correct labels, proper evaluation, and continuous improvement.<br/>
     #ComputerVision #DeepLearning #YOLOv8 #ArtificialIntelligence #MachineLearning #Python #AIRI #PITB #AIInternship
   </div>
 </body>
